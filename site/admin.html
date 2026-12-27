@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waitlist admin — Open Movies</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#09090a">
+  <link rel="icon" type="image/png" href="./assets/icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <img src="./assets/logo-mark.png" alt="" width="15" height="26">
+        <span>Open Movies</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="./">Public site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="doc">
+    <div class="wrap">
+      <p class="eyebrow">Owner tools</p>
+      <h1>Waitlist admin</h1>
+      <p class="muted">This page is private in practice: it does nothing without the admin token. The token is kept in memory for this tab only and is never saved in the browser.</p>
+
+      <div class="admin-panel">
+        <div class="admin-row">
+          <div class="field">
+            <label for="admin-token">Admin token</label>
+            <input id="admin-token" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the ADMIN_TOKEN value">
+          </div>
+          <button class="btn btn-primary" id="load-btn" type="button">Load waitlist</button>
+        </div>
+        <p id="admin-msg" class="form-msg" role="status" aria-live="polite"></p>
+      </div>
+
+      <div id="admin-app" hidden>
+        <div class="stats" id="stats"></div>
+
+        <div class="admin-panel">
+          <div class="admin-row">
+            <div class="field">
+              <label for="filter">Filter</label>
+              <input id="filter" type="text" placeholder="Filter by email or status">
+            </div>
+            <button class="btn btn-secondary" id="refresh-btn" type="button">Refresh</button>
+            <button class="btn btn-secondary" id="export-btn" type="button">Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Email</th><th>Status</th><th>Updates</th><th>Source</th><th>Joined</th><th>Confirmed</th><th>Launch sent</th></tr>
+              </thead>
+              <tbody id="subscribers"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <h2 style="margin-top:0">Launch announcement</h2>
+          <p class="muted">Prepare the announcement, preview it, send a test to yourself, then approve the batch send. A subscriber receives it only when the entry is confirmed, the update consent is on, and no launch announcement was sent before. Add the real access link only when it exists.</p>
+          <div class="field">
+            <label for="ann-subject">Subject</label>
+            <input id="ann-subject" type="text" maxlength="140" value="Open Movies is ready">
+          </div>
+          <div class="field">
+            <label for="ann-heading">Heading</label>
+            <input id="ann-heading" type="text" maxlength="140" value="Open Movies is ready">
+          </div>
+          <div class="field">
+            <label for="ann-body">Body (plain text, blank line between paragraphs)</label>
+            <textarea id="ann-body" maxlength="6000">Thank you for waiting.
+
+Open Movies is ready. The access link is below.
+
+You receive this email because you confirmed your address on the Open Movies waitlist. You can unsubscribe at any time.</textarea>
+          </div>
+          <div class="admin-row">
+            <div class="field">
+              <label for="ann-cta-label">Button label (optional)</label>
+              <input id="ann-cta-label" type="text" maxlength="60" placeholder="Open Open Movies">
+            </div>
+            <div class="field">
+              <label for="ann-cta-url">Access link (optional, https only)</label>
+              <input id="ann-cta-url" type="text" maxlength="500" placeholder="Leave empty until the official link exists">
+            </div>
+          </div>
+          <div class="admin-row" style="margin-top:16px">
+            <button class="btn btn-secondary" id="preview-btn" type="button">Preview</button>
+            <div class="field" style="flex:1 1 220px">
+              <label for="test-email">Test email address</label>
+              <input id="test-email" type="email" placeholder="you@example.com">
+            </div>
+            <button class="btn btn-secondary" id="test-btn" type="button">Send test</button>
+          </div>
+          <p id="preview-count" class="muted" style="margin-top:14px"></p>
+          <iframe class="preview" id="preview-frame" title="Announcement preview" sandbox="" hidden></iframe>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+          <label class="consent" for="approve">
+            <input id="approve" type="checkbox">
+            <span>I approve this announcement for bulk sending to confirmed subscribers.</span>
+          </label>
+          <div class="admin-row">
+            <div class="field">
+              <label for="confirm-send">Type SEND to confirm</label>
+              <input id="confirm-send" type="text" autocomplete="off" placeholder="SEND">
+            </div>
+            <button class="btn btn-primary" id="send-btn" type="button">Send launch batch</button>
+          </div>
+          <p class="muted" style="margin-top:12px">Sending uses the email provider daily limit. Each click sends up to the batch size set on the server (default 50). Run it again for the next batch.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="./">Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+      <div>© 2026 Open Movies</div>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

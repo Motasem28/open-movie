@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support Open Movies</title>
+  <meta name="description" content="Ways to support Open Movies development.">
+  <meta name="theme-color" content="#09090a">
+  <link rel="icon" type="image/png" href="./assets/icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <img src="./assets/logo-mark.png" alt="" width="15" height="26">
+        <span>Open Movies</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="./">Home</a>
+        <a href="./#waitlist">Waitlist</a>
+        <a data-link="website" href="./">Website</a>
+        <a data-link="instagram" href="https://www.instagram.com/bomboclass0/" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="doc">
+    <div class="wrap">
+      <p class="eyebrow">Open Movies</p>
+      <h1>Support Open Movies</h1>
+      <p>Open Movies is an independent project. It is built in the open, and support from people who like the idea helps fund development.</p>
+
+      <h2>Support status</h2>
+      <p id="support-status">The Open Movies support page on Patreon is being prepared. It is not active yet. No payment can be made from this website today.</p>
+
+      <div class="status-panel">
+        <h3>Planned supporter tiers</h3>
+        <ul>
+          <li><strong>Supporter — $2 / month:</strong> help fund development.</li>
+          <li><strong>Early Supporter — $5 / month:</strong> support development and receive development updates.</li>
+          <li><strong>Core Supporter — $10 / month:</strong> support development and receive project updates and behind-the-scenes notes.</li>
+          <li><strong>Major Supporter — $25 / month:</strong> greater financial support, with recognition when the owner approves it.</li>
+        </ul>
+        <p class="muted" style="margin-top:12px">These tiers are a plan. Prices, benefits and availability are not final. No tier buys a feature, a release date, or any movie content.</p>
+      </div>
+
+      <h2>Support right now, at no cost</h2>
+      <ul class="link-list">
+        <li>
+          <a data-link="instagram" href="https://www.instagram.com/bomboclass0/" rel="noopener">
+            <span>Follow Open Movies on Instagram</span><span>@bomboclass0 ↗</span>
+          </a>
+        </li>
+        <li>
+          <a data-link="github" href="https://github.com/Motasem28/open-movie" rel="noopener">
+            <span>Follow the build on GitHub</span><span>Motasem28/open-movie ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="./#waitlist">
+            <span>Join the waitlist</span><span>Tell a friend →</span>
+          </a>
+        </li>
+      </ul>
+
+      <h2>Where support money goes</h2>
+      <ul>
+        <li>Development tools and test hardware needs.</li>
+        <li>Hosting and email costs for this website and the waitlist.</li>
+        <li>Apple and other platform distribution costs, when the project reaches that stage.</li>
+      </ul>
+      <p>Support is optional, and it never changes the project status or creates a promise of a release date.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="./">Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a data-link="github" href="https://github.com/Motasem28/open-movie" rel="noopener">GitHub</a>
+        <a data-link="instagram" href="https://www.instagram.com/bomboclass0/" rel="noopener">Instagram</a>
+      </nav>
+      <div>© 2026 Open Movies</div>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    (function () {
+      var cfg = window.OPEN_MOVIES_CONFIG || {};
+      if (cfg.patreonUrl) {
+        var status = document.getElementById("support-status");
+        status.innerHTML = "";
+        var a = document.createElement("a");
+        a.href = cfg.patreonUrl;
+        a.rel = "noopener";
+        a.textContent = "Open the Open Movies Patreon page →";
+        status.appendChild(a);
+        var btn = document.createElement("p");
+        btn.innerHTML = '<a class="btn btn-primary" style="margin-top:14px" href="' + cfg.patreonUrl.replace(/"/g, "&quot;") + '" rel="noopener">Support on Patreon</a>';
+        status.appendChild(btn);
+      }
+    })();
+  </script>
+</body>
+</html>

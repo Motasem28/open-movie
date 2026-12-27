@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Movies — Your personal media library, in development</title>
+  <meta name="description" content="Open Movies is a personal media-library and streaming app in development. Join the waitlist to hear when it is ready.">
+  <meta name="theme-color" content="#09090a">
+  <meta property="og:title" content="Open Movies — Your personal media library">
+  <meta property="og:description" content="A personal media-library and streaming app in development. Join the waitlist.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/icon.png">
+  <link rel="icon" type="image/png" href="./assets/icon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <img src="./assets/logo-mark.png" alt="" width="15" height="26">
+        <span>Open Movies</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#waitlist">Waitlist</a>
+        <a href="#support">Support</a>
+        <a data-link="instagram" href="https://www.instagram.com/bomboclass0/" rel="noopener">Instagram</a>
+        <a data-link="github" href="https://github.com/Motasem28/open-movie" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">In development</p>
+          <h1 id="hero-title">Your movies.<br>Your library.<br>Your screen.</h1>
+          <p class="lead">Open Movies is a personal media-library and streaming app in development. It is made to organize the movie files you own on your own computer, then play them on the devices you use every day.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
+            <a class="btn btn-secondary" data-link="support" href="./support.html">Support Open Movies</a>
+          </div>
+        </div>
+        <div class="hero-mark-col" aria-hidden="true">
+          <img class="hero-mark" src="./assets/logo.png" alt="" width="841" height="1466">
+        </div>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <p class="eyebrow">What is Open Movies?</p>
+        <h2 id="about-title">A home for the movies you already own.</h2>
+        <p class="section-lead">Most people keep their movies as files in folders. Open Movies is being built to turn that folder into a clean, poster-based library that is simple to browse and easy to watch.</p>
+
+        <div class="cards">
+          <article class="card">
+            <span class="num">01</span>
+            <h3>One organized library</h3>
+            <p>Your own video files become a clear, poster-based library. No more searching through folders for the right file.</p>
+          </article>
+          <article class="card">
+            <span class="num">02</span>
+            <h3>Built around your home</h3>
+            <p>The plan: keep your library on a computer you control, and watch it on the devices in your home. Your media stays yours.</p>
+          </article>
+          <article class="card">
+            <span class="num">03</span>
+            <h3>Clear and honest</h3>
+            <p>A calm interface with no clutter and no gradients. It should always show when your library is ready and when playback can start.</p>
+          </article>
+        </div>
+
+        <div class="status-panel">
+          <h3>Project status</h3>
+          <ul>
+            <li>Open Movies is in active development. There is no release date yet.</li>
+            <li>The local Mac server and library work are in progress and are tested with generated test media.</li>
+            <li>Remote pairing and streaming to other devices are not finished yet.</li>
+            <li>Open Movies does not provide movies, and it does not include copyrighted content.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="waitlist" class="waitlist" aria-labelledby="waitlist-title">
+      <div class="wrap">
+        <p class="eyebrow">Waitlist</p>
+        <h2 id="waitlist-title">Be there when Open Movies is ready.</h2>
+        <p class="section-lead">Leave your email. We will send one message to confirm your address. When Open Movies is ready, we will send you the access link. We never share your email. You can unsubscribe at any time.</p>
+
+        <div class="waitlist-card">
+          <form id="waitlist-form" novalidate>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required aria-describedby="email-help">
+              <p id="email-help" class="form-note">Use an address you check often. We send only Open Movies updates.</p>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="consent" for="consent">
+              <input id="consent" name="consent" type="checkbox" required>
+              <span>I agree to receive Open Movies updates by email. I have read the <a href="./privacy.html">Privacy Policy</a>.</span>
+            </label>
+
+            <button class="btn btn-primary" id="waitlist-submit" type="submit">Join the waitlist</button>
+            <p id="form-msg" class="form-msg" role="status" aria-live="polite"></p>
+            <p class="form-note">Double opt-in: you must confirm your email before you are added to the list.</p>
+          </form>
+
+          <div class="waitlist-success" id="waitlist-success" role="status" aria-live="polite">
+            <h3>Check your inbox.</h3>
+            <p id="waitlist-success-text">We sent you a confirmation email. Open the link in that email to finish your waitlist entry.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" aria-labelledby="support-title">
+      <div class="wrap">
+        <div class="support-band">
+          <div>
+            <h2 id="support-title">Support Open Movies</h2>
+            <p>Open Movies is an independent project. If you like the idea, you can help fund its development. Support is optional. It does not buy a feature, a release date, or any movie content.</p>
+          </div>
+          <a class="btn btn-secondary" data-link="support" href="./support.html">Support Open Movies</a>
+        </div>
+
+        <ul class="link-list">
+          <li>
+            <a data-link="instagram" href="https://www.instagram.com/bomboclass0/" rel="noopener">
+              <span>Follow on Instagram</span><span>@bomboclass0 ↗</span>
+            </a>
+          </li>
+          <li>
+            <a data-link="github" href="https://github.com/Motasem28/open-movie" rel="noopener">
+              <span>Follow the build on GitHub</span><span>Motasem28/open-movie ↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a data-link="instagram" href="https://www.instagram.com/bomboclass0/" rel="noopener">Instagram</a>
+        <a data-link="github" href="https://github.com/Motasem28/open-movie" rel="noopener">GitHub</a>
+      </nav>
+      <div>© 2026 Open Movies</div>
+    </div>
+    <div class="wrap">
+      <p class="fine-print">Open Movies is a personal media-library and streaming application in development. It does not provide movies or copyrighted media.</p>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

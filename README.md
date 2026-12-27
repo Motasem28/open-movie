@@ -1,6 +1,10 @@
+**[JOIN THE OPEN MOVIES WAITLIST](https://motasem28.github.io/open-movie/#waitlist)** · **[SUPPORT OPEN MOVIES](https://motasem28.github.io/open-movie/support.html)**
+
 # Open Movie
 
 **An upcoming personal media library and streaming project.**
+
+Website: **[motasem28.github.io/open-movie](https://motasem28.github.io/open-movie/)** · Instagram: **[@bomboclass0](https://www.instagram.com/bomboclass0/)** · [How to support development](#support-open-movies)
 
 Open Movie is a planned app for browsing and streaming a personal media collection across Apple devices, with a Windows computer acting as the home media host.
 
@@ -9,6 +13,23 @@ The goal is a simple, clean experience: open the app, browse a poster-based libr
 > **Project status:** Planning and documentation. This repository does not yet contain a working application.
 >
 > **Schedule:** There is no promised release date, delivery date, or development timeline. Work will progress as time and resources allow. Roadmap stages are planning references, not commitments.
+
+## Website and waitlist
+
+The project website is a static site in `site/`, published with GitHub Pages from [motasem28.github.io/open-movie](https://motasem28.github.io/open-movie/). It explains the project and collects waitlist sign-ups.
+
+The waitlist uses double opt-in: you enter your email, confirm it from the email we send, and only then are you added. Emails are stored in a private database (Supabase), delivered with Brevo, and never placed in this repository or in page code. Every email includes an unsubscribe link. See the [Privacy Policy](https://motasem28.github.io/open-movie/privacy.html) and the [waitlist backend guide](backend/README.md) for the setup and security details.
+
+When Open Movies is ready, confirmed subscribers who agreed to updates receive one launch announcement. The announcement is always reviewed and approved by the owner before it is sent.
+
+## Support Open Movies
+
+Open Movies is an independent project. If you find it useful, you can support development:
+
+- **Support page:** [motasem28.github.io/open-movie/support.html](https://motasem28.github.io/open-movie/support.html). It shows the current support options, including the Patreon page when it is active.
+- **Follow and share:** follow [@bomboclass0](https://www.instagram.com/bomboclass0/) on Instagram, and share the waitlist with people who keep their own movie library.
+
+Support is optional. It does not buy a feature, a release date, or any movie content.
 
 ## The idea
 
