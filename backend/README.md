@@ -106,3 +106,11 @@ node --test test/
 ```
 
 The tests use an in-memory fake of the Supabase REST API and the Brevo API. They cover validation, consent, honeypot, double opt-in, duplicate prevention, expired and reused tokens, signed unsubscribe, rate limiting, admin authentication, CSV export, preview escaping, approval gating, batch send and duplicate-send prevention.
+
+## Local secret storage on the owner's Mac
+
+Keep temporary credential files off flash drives. On macOS, store values in
+Keychain with `security add-generic-password`, then remove the source file.
+The waitlist admin token is stored under service `open-movies-supabase-admin-token`
+(account `open-movies`) and was removed from `/Volumes/64 gigs/om-work/tmp/`
+on 2026-12-27.
