@@ -1,10 +1,12 @@
-**[JOIN THE OPEN MOVIES WAITLIST](https://motasem28.github.io/open-movie/#waitlist)** · **[SUPPORT OPEN MOVIES](https://motasem28.github.io/open-movie/support.html)**
+# Open Movies
 
-# Open Movie
+**[JOIN THE OPEN MOVIES WAITLIST](https://motasem28.github.io/open-movie/#waitlist)**
+
+**[SUPPORT OPEN MOVIES ON PATREON](https://motasem28.github.io/open-movie/support.html)** — the Patreon page is not published yet. Until it is live, this link opens the support page.
 
 **An upcoming personal media library and streaming project.**
 
-Website: **[motasem28.github.io/open-movie](https://motasem28.github.io/open-movie/)** · Instagram: **[@bomboclass0](https://www.instagram.com/bomboclass0/)** · [How to support development](#support-open-movies)
+Website: **[motasem28.github.io/open-movie](https://motasem28.github.io/open-movie/)** · Instagram: **[@openmovies0](https://www.instagram.com/openmovies0/)** · [How to support development](#support-open-movies)
 
 Open Movie is a planned app for browsing and streaming a personal media collection across Apple devices, with a Windows computer acting as the home media host.
 
@@ -27,7 +29,7 @@ When Open Movies is ready, confirmed subscribers who agreed to updates receive o
 Open Movies is an independent project. If you find it useful, you can support development:
 
 - **Support page:** [motasem28.github.io/open-movie/support.html](https://motasem28.github.io/open-movie/support.html). It shows the current support options, including the Patreon page when it is active.
-- **Follow and share:** follow [@bomboclass0](https://www.instagram.com/bomboclass0/) on Instagram, and share the waitlist with people who keep their own movie library.
+- **Follow and share:** follow [@openmovies0](https://www.instagram.com/openmovies0/) on Instagram, and share the waitlist with people who keep their own movie library.
 
 Support is optional. It does not buy a feature, a release date, or any movie content.
 

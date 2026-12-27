@@ -9,7 +9,7 @@ window.OPEN_MOVIES_CONFIG = {
   waitlistUrl: "",
 
   /* Official links. */
-  instagramUrl: "https://www.instagram.com/bomboclass0/",
+  instagramUrl: "https://www.instagram.com/openmovies0/",
   githubUrl: "https://github.com/Motasem28/open-movie",
 
   /* Patreon creator page. Added only after the page is published by the
