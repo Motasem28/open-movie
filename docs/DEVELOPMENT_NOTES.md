@@ -1,48 +1,51 @@
 # Development Notes
 
+**Last updated: 29 December 2026**
+
 ## Development status
 
-This repository currently contains planning documentation only. There is no application source code, server, installer, or automated test suite in this initial documentation commit.
+The macOS application is in active internal development. The latest reported installed build is r25.
 
-## Recommended approach
+This GitHub repository currently contains documentation, the GitHub Pages website, and the waitlist backend. The working macOS app source tree and local build artifacts are maintained separately and have not yet been mirrored here. This repository is not currently a complete source checkout of the app.
 
-Prefer small, testable prototypes over choosing a complete architecture too early.
+## Recent implementation notes
 
-A useful investigation order is:
-1. Prove a Windows host can expose a selected file to an Apple client.
-2. Measure direct-play performance with representative media.
-3. Test reconnection and pairing.
-4. Test the intended library and iCloud behavior.
-5. Evaluate the browsing and playback experience.
-6. Select longer-term technologies based on evidence.
+The latest internal build handoff records:
+- r25 installed at `/Applications/Open movie.app`.
+- r25 includes player work from r24.
+- Torrent preview displays the actual torrent name.
+- Subtitle tracks have clearer labels.
+- Subtitle audio-alignment controls were added.
+- The EXT.to integration was rebuilt after earlier automatic retrieval failures.
+- Wikidata lookup was changed to run on explicit submission rather than every keystroke.
 
-This is a suggested order, not a schedule commitment.
+These notes describe reported internal work and do not replace a fresh r25 regression report.
 
-## Resource constraints
+## Test evidence
 
-The Windows host may have limited memory and CPU. Avoid introducing a database, background indexer, transcoder, or heavy runtime until a concrete requirement justifies it.
+The latest explicit app test result available for this update is from r20:
+- 125 automated tests passed.
+- The two-minute 1080p torrent acceptance test passed.
 
-Measure resource usage on realistic hardware rather than estimating from a development machine.
+A separate local waitlist-backend run previously passed 10/10 tests. Live waitlist operation still depends on external configuration and an end-to-end email test.
 
-## Testing
+## Development priorities
 
-Future tests should cover:
-- Pairing and client revocation.
-- Host discovery and manual connection.
-- Library scanning and refresh.
-- Missing or unavailable files.
-- Playback startup, seeking, and interruption.
-- Network loss and reconnection.
-- Access restrictions on selected folders.
+1. Downloads and media-file reliability.
+2. Subtitle provider configuration and playback synchronization.
+3. Simplifying the macOS user experience.
 
-## Repository conventions
+## Storage and safety
 
-- Keep documentation aligned with actual behavior.
-- Clearly label planned, prototyped, implemented, and tested functionality.
-- Record significant architecture decisions.
-- Do not add secrets or personal media.
-- Keep test fixtures small and legally reusable.
+Keep large media and temporary downloads on local or dedicated external storage selected by the user. Do not use iCloud Drive as the default location for large media. Preserve internal disk space and avoid broad cache-cleaning or unrelated system changes.
 
-## Build instructions
+## Testing policy
 
-Build and run instructions will be added after the initial technology choices and a working codebase exist.
+- Probe media output rather than trusting provider labels.
+- Verify downloaded files are complete and readable before marking them ready.
+- Run relevant tests after changes.
+- Test actual playback where media behavior is involved.
+- Distinguish a successful build from a successful runtime test.
+- Record the exact build and test suite for each result.
+
+Never commit API keys, tokens, credentials, private media, or local machine secrets. Do not add release dates or delivery promises.

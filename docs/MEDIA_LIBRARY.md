@@ -1,66 +1,35 @@
 # Media Library
 
+**Last updated: 29 December 2026**
+
 ## Goal
 
-The library should present a user's video files as a browsable collection instead of requiring navigation through folders.
+Present a user's video files as a browsable collection rather than requiring manual folder navigation.
+
+## Storage direction
+
+The Mac is the current primary media host. Use a local folder selected by the user for finished movies and a separate local folder for temporary download data.
+
+Large movie files should not default to an iCloud-synchronized folder. Avoid making cloud-sync availability a prerequisite for a basic local library or playback workflow.
 
 ## Folder selection
 
-The host should allow the user to select which folders are included. The project should not scan or expose unrelated locations by default.
+The app should let the user choose:
+- The finished movie-library folder.
+- A separate temporary-download folder.
 
-The exact folder-selection UI and permission model are undecided.
+The distinction between temporary downloads and finished library files must be obvious. Avoid scanning or exposing unrelated locations by default.
 
-## iCloud considerations
+## Import and download workflow
 
-The current concept expects much of the media collection to live in an iCloud folder. This requires careful testing.
+Support local video import, torrent-file import, and magnet-link import. Downloads should use temporary storage before a file is considered ready for the library.
 
-Potential complications include:
-- A file may be represented locally but not fully downloaded.
-- A file may be unavailable while synchronization is pending.
-- A host may need to request local availability before streaming.
-- Sync activity may affect disk usage and playback startup.
-- File placeholders may be mistaken for readable media if availability is not checked.
-
-The implementation must distinguish a file that exists locally and is readable from a file that is only represented by a cloud placeholder.
-
-No assumption should be made that iCloud provides a streaming server or a stable media URL to the host.
-
-## Library scanning
-
-A scanner may need to:
-- Enumerate selected folders.
-- Identify supported video files.
-- Read basic file information.
-- Extract or locate metadata where available.
-- Generate or associate poster artwork.
-- Detect additions, removals, and file changes.
-
-The scanning strategy should avoid repeatedly processing an unchanged large collection.
+Verify that a downloaded file is complete, readable, and actually matches its claimed format and resolution. Do not trust a provider's name or quality label without checking the resulting file.
 
 ## Metadata and artwork
 
-Possible metadata includes title, duration, year, file size, and artwork. The exact metadata sources and fallback rules have not been selected.
-
-Artwork should be cached at practical sizes. Missing metadata or artwork should not make a playable file disappear from the library.
-
-## File organization
-
-The system should avoid forcing a particular folder structure. It should be possible to organize files using folders while presenting a consistent library view.
+Metadata may include title, year, duration, file size, and artwork. Missing metadata should not block a playable local file from appearing in the library. Avoid repeated requests while the user is typing; run lookups when the user submits a query.
 
 ## Failure cases
 
-The UI should communicate when:
-- A file has moved or been deleted.
-- A file is not downloaded locally.
-- A file cannot be read.
-- A file type is unsupported.
-- Artwork or metadata cannot be found.
-- The library scan is incomplete.
-
-## Open decisions
-
-- Which video containers and codecs should be supported first?
-- Should metadata be read from filenames, embedded tags, external metadata, or a combination?
-- Should artwork be downloaded from external services, supplied by the user, or extracted locally?
-- How should duplicate titles and multiple versions be represented?
-- Where should the library index and artwork cache be stored?
+Clearly communicate when a file is downloading, incomplete, unreadable, missing, unsupported, or failed. Also distinguish missing metadata/artwork from a media-file failure.

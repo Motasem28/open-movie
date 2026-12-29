@@ -1,69 +1,70 @@
 # Product Requirements
 
-This document records intended behavior. It is not a claim that the behavior has been implemented.
+This document records current product direction and acceptance expectations. A requirement is not complete merely because it is documented.
 
-## Functional requirements
+## Product goal and priorities
 
-### Host
-- The host is planned for Windows 10 initially.
-- The host should expose only media locations the user has selected.
-- The host should provide enough library information for clients to display titles and artwork.
-- The host should be able to report availability and useful errors.
-- The host should be practical on a low-resource computer.
+Open Movies should make a personal movie collection easy to find, download or import, subtitle, organize, and play. The current development target is the Mac app, with the Mac acting as the primary host.
 
-### Client
-- Mac and iPhone are the planned client platforms.
-- A client should be able to pair with a host.
-- A paired client should be able to reconnect without repeating the full setup in normal circumstances.
-- The client should display the available library in a poster-oriented browsing view.
-- The client should show connection and playback status.
-- A client should be able to request playback of a selected item.
+Priority order:
+1. Dependable movie downloads and imports.
+2. Subtitle discovery, selection, timing, and synchronization.
+3. A simpler UI and UX.
 
-### Library
-- The user should be able to identify which folders are included.
-- The system should handle a file that is temporarily unavailable.
-- Library information should be refreshable when files change.
-- Metadata and poster availability should not prevent basic access to a playable file.
+## Mac application
 
-### Playback
-- The initial target is 1080p local streaming.
-- The implementation should prefer direct playback when the client can handle the source file.
-- Any need for transcoding must be justified against host hardware limits.
-- Unsupported files should fail with a clear explanation rather than an indefinite loading state.
+- The Mac app should run as the primary local media host and library manager.
+- Setup should clearly explain server role, library storage, temporary download storage, download preferences, subtitles, and playback.
+- Main navigation should make Home, Library, Downloads, Subtitles, and Settings easy to find.
+- The app should make download and media-file status clear.
+- Keep the main workflow uncluttered.
 
-### Connectivity
-- Wi-Fi and wired local connections are intended connection options.
-- Direct USB-C connectivity is an option to investigate, not a confirmed requirement.
-- Network changes, host sleep, and host restarts should be considered in reconnect behavior.
+## Movie discovery and downloads
 
-## Quality requirements
+- Support title search and import of media the user already has.
+- Provide torrent-file and magnet-link import paths.
+- Convert or select downloaded media into a playable local video file where required.
+- Prefer 1080p releases when an appropriate 1080p option is available; do not mislabel resolution.
+- Verify actual output with media probing rather than trusting provider titles or quality labels.
+- Provide progress, pause/resume, completion, and error states.
+- Preserve manual import when an external provider is unavailable.
+- Treat HTTP 403 from an external provider as a provider-access limitation, not proof that local import is broken.
 
-### Performance
-- Avoid unnecessary background work on a modest host.
-- Avoid loading full-resolution artwork when a smaller image is sufficient.
-- Measure library scan and playback startup performance using real test files.
+## Metadata
 
-### Reliability
-- Handle host disconnects, missing files, and failed streams.
-- Avoid losing pairing information during ordinary application restarts.
-- Do not treat a client as connected until the host has actually been reached.
+- Avoid expensive metadata requests on every keystroke.
+- Run a lookup when the user explicitly submits the query.
+- A missing metadata result must not prevent access to a valid local file.
+- Handle provider rate limits and errors without freezing the workflow.
 
-### Usability
-- Keep setup steps clear.
-- Make connection state visible.
-- Use descriptive error messages.
-- Keep the main browsing interface uncluttered.
+## Subtitles
 
-### Privacy and security
-- Pairing should establish a trusted client-host relationship.
-- Media locations should not be exposed by default.
-- Authentication material should not be stored in source control or logs.
-- Network access should be limited to what is required.
+- SubDL is the intended subtitle discovery provider.
+- Prefer subtitle files matched to the selected media release where possible.
+- Show clear language and track labels.
+- Allow subtitle selection during playback.
+- Provide timing adjustment and an understandable way to align subtitles to audio.
+- Do not report SubDL as ready until its credential is configured and a real provider request succeeds.
+- Missing subtitles must not prevent movie playback.
 
-## Out of scope or undecided
+## Playback and storage
 
-The following remain undecided: remote internet access, user accounts, multiple simultaneous viewers, transcoding, subtitle support, audio-track selection, downloads, watch history synchronization, parental controls, and support for additional platforms.
+- Play locally available media files and prefer direct playback when supported.
+- Show the selected subtitle track clearly.
+- Provide useful controls and recoverable error states.
+- Treat 1080p as a target, not a guarantee for every file.
+- Store finished movies and temporary downloads in separate, user-selected local folders on the Mac host.
+- Do not use an iCloud-synchronized folder as the default location for large movie files.
+- Verify a file is complete and readable before marking it ready.
 
-## Acceptance approach
+## iPhone companion
 
-Requirements should be considered met only after implementation and repeatable testing. A documented goal or prototype is not equivalent to a completed feature.
+An iPhone companion target exists, but signing, physical installation, and real-device playback must be verified before claiming iPhone support.
+
+## Acceptance
+
+A feature is complete only after its normal workflow succeeds, failures are handled, output is verified, relevant tests pass, and target-device behavior is checked where necessary.
+
+## Not promised
+
+Public-internet streaming, transcoding every format, unlimited simultaneous streams, universal codec compatibility, and a specific launch date are not promised.

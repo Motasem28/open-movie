@@ -1,52 +1,44 @@
 # UX and Design
 
+**Last updated: 29 December 2026**
+
 ## Visual direction
 
-The intended interface is clean, minimal, and poster-focused, drawing on the familiarity of streaming-library browsing without copying a specific service's branding.
+The current macOS design direction is a true black interface with restrained red accents and the Open Movies logo made of two straight red bars.
 
-### Design principles
-- No gradients.
+Design rules:
+- Use a black background rather than an overall grey theme.
+- Use red as the primary accent.
+- Use the existing two-straight-red-bar logo from the project assets.
+- Do not use gradients.
 - Avoid unnecessary panels, decorations, and visual noise.
-- Keep poster artwork prominent.
-- Use consistent spacing and readable typography.
-- Make primary actions obvious.
-- Keep status messages useful and brief.
+- Make primary actions obvious and status messages clear.
 - Prefer predictable behavior over elaborate animation.
 
-## Main library screen
+## Main navigation
 
-The main screen is expected to prioritize:
-- A collection of media posters.
-- Clear title labels.
-- A simple way to open a title.
-- A visible indication of host connection state.
-- Useful empty, loading, and error states.
+The intended navigation is Home, Library, Downloads, Subtitles, and Settings. The main screen should make it clear where the library is, whether the Mac host is active, and whether a download needs attention.
 
-The exact layout, navigation model, and responsive behavior are not finalized.
+## Setup flow
 
-## Pairing screen
+Centralize key decisions into a guided setup:
+1. Server selection (use this Mac or connect to another server).
+2. Movie-library folder.
+3. Temporary-download folder.
+4. Download preferences.
+5. Subtitle preferences.
+6. Playback preferences and completion.
 
-Pairing should explain what the user needs to do on the host and the client. It should clearly distinguish discovery, confirmation, successful pairing, and failure.
+Temporary download storage must be clearly distinguished from the finished library.
 
-## Connection status
+## Main workflow
 
-The app should not leave the user guessing. It should provide a readable status for conditions such as:
-- Searching for a host.
-- Connected.
-- Reconnecting.
-- Host unavailable.
-- Pairing required.
-- Authentication failed.
-- Library unavailable.
+A user should be able to search for a title or import a source, choose a release, add it to Downloads, monitor progress, open movie details, play it, select subtitles, and adjust timing.
 
-## Playback screen
+## Implementation boundary
 
-Playback controls should focus on the essentials. The exact controls and playback UI depend on the selected media framework and platform conventions.
+The r25 build includes player and subtitle-related refinements. The broader redesign remains an active UX priority; this document describes the intended design and workflow rather than asserting every screen is complete.
 
 ## Accessibility
 
-The design should consider readable text, adequate contrast, VoiceOver support, keyboard navigation on Mac, and controls that do not rely on color alone.
-
-## Platform consistency
-
-The Mac and iPhone apps should feel related while respecting their different screen sizes and interaction conventions. A shared visual language does not require identical layouts.
+Use readable text, adequate contrast, keyboard navigation on Mac, VoiceOver where applicable, and controls that do not rely on color alone.

@@ -1,56 +1,33 @@
-# Streaming
+# Streaming and Playback
 
-## Goal
+**Last updated: 29 December 2026**
 
-Allow a paired Mac or iPhone client to play media hosted on the Windows computer without requiring a full copy of the file on the client.
+## Current focus
 
-The initial target is local 1080p streaming.
+The current focus is reliable local movie playback on the Mac host after a movie has been imported or downloaded. An iPhone companion is a later target; physical-device playback has not been verified.
 
 ## Direct playback first
 
-A lightweight host is a priority. The initial design should investigate sending the original file when the client can decode it.
+Prefer playing the original local file when the playback framework can decode it. Do not assume transcoding is available or necessary.
 
-Transcoding may require substantial CPU and memory resources, particularly on older or low-powered hardware. It should not be assumed to be available or enabled.
+The intended initial quality target is 1080p. Actual playback depends on codec, container, bitrate, hardware, and storage performance.
 
-## Playback flow
+## Current player work
 
-A conceptual playback flow:
-1. The client selects an item from the library.
-2. The host checks that the file is available and readable.
-3. The client requests the media.
-4. The host provides media data through an authenticated connection.
-5. The client starts playback and reports relevant status.
-6. The client can stop playback or request another item.
+The r25 internal build includes player work from r24. The latest recorded improvements include clearer subtitle-track labels and controls for aligning subtitles to audio. These are internal-build notes, not a claim of universal compatibility.
 
-The transport, streaming protocol, buffering strategy, and playback framework are undecided.
+## Download-to-play acceptance
 
-## Performance factors
+A two-minute 1080p torrent acceptance test was recorded as passing during the r20 test cycle. The latest explicit app test record also reports 125 automated tests passing in that cycle.
 
-Real-world results will depend on:
-- Source bitrate and resolution.
-- Codec and container compatibility.
-- Client hardware and operating-system playback support.
-- Wi-Fi signal quality or wired connection speed.
-- Host disk performance.
-- Host CPU and memory availability.
-- iCloud download state, if the file is cloud-synchronized.
+The r25 build was installed after subsequent changes. A new full r25 test report was not available for this update, so the earlier result is not attributed to r25.
 
-A 1080p target is not a guarantee that every 1080p file will play smoothly.
+## Playback and subtitles
 
-## Testing approach
+- The selected movie should be locally available and readable before playback begins.
+- Show the active subtitle track clearly.
+- Allow subtitle timing adjustment.
+- Make subtitle alignment controls understandable and reversible.
+- A missing subtitle must not prevent movie playback.
 
-Testing should include:
-- Small and large files.
-- Different bitrates and common containers.
-- Startup delay and seeking behavior.
-- Playback over Wi-Fi and wired connections.
-- Temporary network interruption.
-- Host sleep and wake.
-- Files that are not yet downloaded locally.
-- Long playback sessions.
-
-The test collection should use media the project is allowed to use and should represent the kinds of files the host is expected to serve.
-
-## Not yet promised
-
-No specific codec list, subtitle behavior, audio-track selection, transcoding support, offline downloads, remote streaming, or simultaneous-stream limit has been confirmed.
+No public-internet streaming, universal codec support, guaranteed playback of every 1080p file, or simultaneous-stream limit is promised.

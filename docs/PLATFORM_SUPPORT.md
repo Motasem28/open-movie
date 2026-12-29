@@ -1,30 +1,31 @@
 # Platform Support
 
-## Intended platforms
+**Last updated: 29 December 2026**
 
-| Component | Initial target | Notes |
+| Platform | Role | Current state |
 | --- | --- | --- |
-| Media host | Windows 10 computer | Intended to run on modest hardware; exact minimum requirements are unknown |
-| Desktop client | macOS | Planned Apple client |
-| Mobile client | iPhone / iOS | Planned Apple client |
-| Other platforms | Undecided | No compatibility promise |
+| macOS | Primary app and media host | Internal r25 build installed on development Mac |
+| iPhone / iOS | Companion client | Development target exists; signing and physical-device tests incomplete |
+| Windows | Alternative host/client | Not the current primary target; no support claim |
+| Linux | Possible future target | Not verified |
+| tvOS | Possible future target | Not verified as a supported product |
+| Android | Possible future target | Not verified as a supported product |
 
-## Host hardware assumptions
+## macOS
 
-The project is being considered for a Windows computer with limited resources, including systems around 4 GB RAM. This is a design constraint to investigate, not a verified minimum specification.
+The Mac is the current primary development platform and server. The internal r25 app was installed at `/Applications/Open movie.app` on the development Mac. This does not mean a public installer or release is available.
 
-The host should minimize background CPU and memory usage. Whether a given computer can provide smooth playback will depend on the source file and whether transcoding is needed.
+The app is expected to use local Mac storage for the movie library and temporary downloads.
 
-## Apple client constraints
+## iPhone
 
-The Mac and iPhone clients must use media playback capabilities available on their respective operating systems. The exact minimum OS versions and hardware requirements have not been selected.
+Recorded iOS target:
+- Scheme: `OpenMoviePhone`
+- Bundle identifier: `org.openmovie.phone`
+- Deployment target: iOS 16
 
-The clients may need different implementations or platform-specific components.
-
-## Connectivity
-
-Wi-Fi and wired local networking are intended options. Direct USB-C connectivity is still under investigation and is not a confirmed supported mode.
+An unsigned IPA/build target was prepared in prior development work. Valid signing and physical iPhone installation/testing were not completed in the latest recorded status.
 
 ## Support policy
 
-A platform should be marked supported only after an actual build and repeatable tests exist for it. Listing a target platform here does not mean an app or installer is currently available.
+A platform is supported only after a build is produced, launches in the real target environment, and its primary media workflow is repeatably tested. A target or project file is not verified platform support.

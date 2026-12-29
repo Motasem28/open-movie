@@ -1,55 +1,53 @@
 # Roadmap
 
-This roadmap describes possible stages of work. It contains no dates, deadlines, delivery estimates, or release promises. Stages may be reordered, changed, paused, or removed.
+This roadmap describes the current order of work. It contains no dates, deadlines, delivery estimates, or release promises. Priorities may change as testing reveals constraints.
 
-## 1. Research and decisions
+## 1. Make downloads dependable
 
-- Compare possible Windows host architectures.
-- Investigate local device discovery and reliable pairing.
-- Test Wi-Fi, wired networking, and the feasibility of direct USB-C connectivity.
-- Investigate iCloud folder availability and file access on the host.
-- Identify a practical first set of media formats.
-- Choose client and server technologies only after testing the constraints.
+- Stabilize torrent-file and magnet-link imports.
+- Ensure downloaded media becomes a complete, readable, playable local file.
+- Verify actual codec, container, resolution, and file integrity.
+- Keep manual import available when external providers are blocked or unavailable.
+- Improve progress, pause/resume, recovery, and error handling.
+- Retest EXT.to without assuming the external service will always permit automated access.
 
-## 2. Small technical prototypes
+## 2. Complete subtitle workflows
 
-- Test communication between a Windows host and an Apple client.
-- Measure direct-play performance with representative files.
-- Test reconnection after sleep, network changes, and application restarts.
-- Investigate library scanning and metadata extraction.
-- Explore a lightweight host suitable for modest hardware.
+- Configure and verify the SubDL credential.
+- Improve subtitle discovery and matching.
+- Prefer subtitles matched to the selected release where possible.
+- Make language and track labels clear in the player.
+- Finish timing adjustment and audio-alignment behavior.
+- Test selection and synchronization during real playback.
 
-## 3. First usable end-to-end experience
+## 3. Simplify the macOS experience
 
-Potential goals:
-- Pair a client with a host.
-- Display the available media library.
-- Browse titles using a poster-based interface.
-- Start and stop local playback.
-- Show useful connection and playback status.
+- Continue the black-background and red-accent design.
+- Preserve the two-straight-red-bar logo and avoid gradients.
+- Make setup decisions clear and centralized.
+- Simplify Home, Library, Downloads, Subtitles, and Settings.
+- Reduce unnecessary steps and clarify failure states.
 
-The exact first-release scope is undecided.
+## 4. Verify the end-to-end Mac workflow
 
-## 4. Reliability and polish
+- Run a complete current-build regression suite.
+- Test search → source selection → download/import → file verification → subtitle selection → playback.
+- Test representative 1080p media and common file formats.
+- Verify local storage and temporary-file handling.
+- Record actual performance and compatibility limitations.
 
-Potential areas:
-- Better handling of unavailable files and disconnected hosts.
-- Resume and reconnect behavior.
-- Improved library refresh and metadata handling.
-- Playback compatibility and performance testing.
-- Accessibility and interface refinement.
+## 5. Prepare the iPhone companion
 
-## 5. Broader capabilities
+- Complete signing configuration.
+- Install on a physical iPhone.
+- Verify connection, library browsing, playback, and subtitles.
+- Do not label iPhone support complete until these tests pass.
 
-Possible future topics, only if they prove useful and feasible:
-- More advanced library organization.
-- Subtitle and audio-track selection.
-- Additional client platforms.
-- Remote access.
-- Multiple users or simultaneous streams.
+## 6. Complete website and launch configuration
 
-None of these capabilities is guaranteed.
+- Finish Brevo sender verification and waitlist endpoint configuration.
+- Run a real double-opt-in and unsubscribe test.
+- Verify support-page links and Patreon status before publishing.
+- Publish launch content only when links and features are ready.
 
-## Progress policy
-
-A roadmap stage is not complete merely because it appears here. Progress should be recorded only after the relevant behavior exists and has been tested. No stage has a promised completion date.
+A roadmap stage is complete only after the relevant behavior exists and has been tested. No stage has a promised completion date.

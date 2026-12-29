@@ -1,47 +1,39 @@
 # Decisions and Assumptions
 
-This file distinguishes current project direction from decisions that are still open.
+**Last updated: 29 December 2026**
 
 ## Current direction
 
-| Topic | Current direction | Confidence |
+| Topic | Current direction | Confidence / status |
 | --- | --- | --- |
-| Project name | Open Movie | Working name |
-| Product shape | Personal media library and streaming app | Planned |
-| Host platform | Windows 10 computer | Initial target |
-| Client platforms | Mac and iPhone | Planned |
-| Initial quality target | 1080p local streaming | Goal, not guarantee |
-| Interface | Clean poster-based browsing, no gradients | Design direction |
-| Pairing | One-time setup where practical | Goal |
-| Main connectivity | Wi-Fi and wired local networking | To be tested |
-| Direct USB-C | Investigate as a connection option | Unverified |
-| Media storage | Much of the collection may be in an iCloud folder | To be validated |
+| Project name | Open Movies | Current name |
+| Product | Personal movie library and media-server app | Active development |
+| Primary platform | macOS | Internal r25 build installed |
+| Primary host | Mac | Current architecture |
+| Companion client | iPhone | Development target; device verification incomplete |
+| Engineering priority | Downloads, then subtitles, then UX | Explicit priority |
+| Torrent workflow | Torrent-file and magnet-link paths | In development; r20 acceptance test passed |
+| EXT.to | Optional external provider | Previously returned HTTP 403; availability uncertain |
+| Subtitle provider | SubDL | Intended provider; credential missing in latest recorded configuration |
+| Subtitle handling | Track labels, timing, audio alignment | In development |
+| Media storage | Local Mac storage | Current direction |
+| Temporary downloads | Separate from finished library | Current direction |
+| iCloud | Not default for large movie files | Current direction |
+| Quality target | 1080p when a suitable source is available | Target, not guarantee |
+| Interface | Black background, red accent, two red bars, no gradients | Current design direction |
+| Release timing | No promised date | Policy |
 
-## Not decided
+## Not verified or not decided
 
-- Programming languages and frameworks.
-- Host application architecture and installation method.
-- Client application architecture.
-- Network protocol and discovery mechanism.
-- Pairing and authentication design.
-- Database or library index format.
-- Supported containers, codecs, and subtitle formats.
-- Whether transcoding is necessary or feasible.
-- Artwork and metadata source.
-- Exact iCloud file-availability strategy.
-- Minimum OS versions and hardware requirements.
-- Licensing and distribution model.
-- Release scope and release timing.
-
-## Decision process
-
-Significant decisions should include:
-- The problem being solved.
-- Constraints and alternatives.
-- Evidence from tests or prototypes.
-- Security, privacy, performance, and maintenance implications.
-- Consequences if the decision changes later.
+- Exact supported containers, codecs, and subtitle formats.
+- Whether and when Windows, Linux, tvOS, or Android will be supported.
+- Remote-access architecture, if any.
+- Maximum simultaneous streams.
+- Final distribution and signing arrangements.
+- Licensing model.
+- Full r25 regression-test coverage.
+- Physical iPhone installation and playback.
 
 ## Change history
 
-This document should be updated when an assumption becomes a verified decision. A planned feature should not be moved into the implemented category without working code and tests.
+The project direction has shifted from an initial Windows-host concept to Mac-first development. The Mac is now the primary host, local media storage is preferred over an iCloud-synchronized movie folder, and the engineering priority is downloads, subtitles, then UX.
