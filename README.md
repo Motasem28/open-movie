@@ -1,4 +1,5 @@
 # Open Movies
+[![Support Open Movies](https://img.shields.io/badge/Support%20Open%20Movies-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/openmovies)
 
 **Open Movies is an in-development personal movie library and media-server app.** The current focus is the Mac app, with the Mac acting as the primary server and library host.
 
